@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OSRAds proposal",
+  "description": "Ollama output. The model proposes copy for one pain point and angle chosen by code.",
+  "type": "object",
+  "required": ["pain_point_id", "angle", "headline", "punchline", "pain_points", "cta_text", "facts_used"],
+  "additionalProperties": false,
+  "properties": {
+    "pain_point_id": { "type": "string" },
+    "angle": { "type": "string" },
+    "headline": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "punchline": { "type": "string", "minLength": 1, "maxLength": 90 },
+    "pain_points": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": { "type": "string", "minLength": 1, "maxLength": 60 }
+    },
+    "cta_text": { "type": "string", "minLength": 1, "maxLength": 30 },
+    "facts_used": { "type": "array", "items": { "type": "string" } }
+  }
+}

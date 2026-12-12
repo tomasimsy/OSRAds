@@ -1,0 +1,7 @@
+# Offline rule
+
+- The app must run with no network access at runtime.
+- Do not call external APIs, CDNs, or hosted fonts or scripts.
+- Bundle all fonts, logos, and assets under `brand/` or the repo.
+- Ollama runs locally. Do not point it at a remote endpoint.
+- Network use is allowed only for installing dependencies during setup, and must be documented.

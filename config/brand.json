@@ -1,0 +1,43 @@
+{
+  "company": {
+    "name": "REPLACE_WITH_COMPANY_NAME",
+    "logo_path": "brand/logo.png"
+  },
+  "product": "REPLACE_WITH_PRODUCT",
+  "audience": "REPLACE_WITH_AUDIENCE",
+  "cta": "Get a Free Quote",
+  "link": "https://example.com/REPLACE",
+  "approved_offer_facts": [
+    "REPLACE_WITH_APPROVED_OFFER_FACT"
+  ],
+  "colors": {
+    "brand": "#1F4E79",
+    "background": "#FFFFFF"
+  },
+  "location": {
+    "country": "US",
+    "state": "NC",
+    "city": "Charlotte",
+    "zip": "28269",
+    "hemisphere": "northern"
+  },
+  "pain_points": [
+    {
+      "id": "pp-storm-damage",
+      "text": "Storm damage that waits too long to get fixed",
+      "angles": ["rain-delays", "roof-leaks", "after-the-storm"]
+    },
+    {
+      "id": "pp-winter-cost",
+      "text": "Heating bills and drafts that never seem to end",
+      "angles": ["cold-snap", "drafty-rooms", "winter-prep"]
+    },
+    {
+      "id": "pp-slow-quotes",
+      "text": "Waiting weeks just to get a quote back",
+      "angles": ["busy-season", "first-call", "no-wait"]
+    }
+  ],
+  "holiday_window_days": 14,
+  "reuse_window_days": 30
+}

@@ -1,0 +1,116 @@
+"""Command line: `propose` makes 2 to 3 variants for review; `approve` logs one to history."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from datetime import datetime
+from pathlib import Path
+
+from osrads import colors, llm
+from osrads.context import TZ, build_brief, build_candidates, load_weather
+from osrads.history import append_approved, read_history, recent_headlines
+from osrads.render import LayoutError, render_post
+from osrads.validate import validate_proposal
+
+ROOT = Path(__file__).resolve().parents[2]
+PLACEHOLDER = "REPLACE"
+
+
+def load_config(path: Path) -> dict:
+    config = json.loads(path.read_text())
+    if PLACEHOLDER in json.dumps(config):
+        raise SystemExit(f"{path} still has REPLACE_ placeholders. Fill in company, product, audience, offer facts, and link.")
+    return config
+
+
+def propose(config_path: Path, count: int = 3, size: str = "square", llm_call=llm.generate_json,
+            cache_dir: Path = ROOT / "cache", history_path: Path = ROOT / "history" / "posts.jsonl",
+            out_root: Path = ROOT / "output", now: datetime | None = None, font_path: str | None = None) -> Path:
+    config = load_config(config_path)
+    now = now or datetime.now(TZ)
+    today = now.date()
+    history = read_history(history_path)
+    past_headlines = recent_headlines(history_path)
+    weather = load_weather(cache_dir, now)
+    picks = build_candidates(config, history_path, today, count, weather)
+
+    out_dir = out_root / today.isoformat()
+    variants = []
+    for i, (pain_point, angle) in enumerate(picks, start=1):
+        brief = build_brief(config, pain_point, angle, cache_dir, history_path, now)
+        palette = colors.palette(config["colors"]["brand"], config["colors"]["background"])
+        variant = {"index": i, "pain_point_id": pain_point["id"], "angle": angle, "brief": brief,
+                   "colors": palette, "status": "failed", "errors": []}
+
+        prompt = llm.build_prompt(brief)
+        for attempt in range(2):  # one retry, with the errors fed back
+            try:
+                proposal = llm_call(prompt)
+            except Exception as e:  # Ollama down or returned bad JSON
+                variant["errors"].append(f"ollama: {e}")
+                break
+            errors = validate_proposal(proposal, brief, past_headlines)
+            if not errors:
+                try:
+                    image = render_post(brief, proposal, palette, out_dir / f"variant-{i}.png", size, font_path)
+                except LayoutError as e:
+                    errors = [f"layout: {e}"]
+                else:
+                    variant.update(status="proposed", proposal=proposal, image=str(image))
+                    break
+            variant["errors"] = errors
+            prompt = llm.build_prompt(brief) + "\nFix these problems in your previous answer: " + "; ".join(errors)
+        variants.append(variant)
+
+    manifest = {"date": today.isoformat(), "config": str(config_path), "history_entries": len(history), "variants": variants}
+    out_dir.mkdir(parents=True, exist_ok=True)
+    manifest_path = out_dir / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2))
+    return manifest_path
+
+
+def approve(manifest_path: Path, index: int, history_path: Path = ROOT / "history" / "posts.jsonl") -> dict:
+    manifest = json.loads(manifest_path.read_text())
+    variant = next((v for v in manifest["variants"] if v["index"] == index), None)
+    if variant is None or variant["status"] != "proposed":
+        raise SystemExit(f"variant {index} is not a proposed post")
+    entry = {
+        "date": manifest["date"],
+        "pain_point_id": variant["pain_point_id"],
+        "angle": variant["angle"],
+        "headline": variant["proposal"]["headline"],
+        "image": variant["image"],
+    }
+    append_approved(history_path, entry)
+    variant["status"] = "approved"
+    manifest_path.write_text(json.dumps(manifest, indent=2))
+    return entry
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="osrads")
+    sub = parser.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("propose", help="make 2 to 3 post variants for review")
+    p.add_argument("--config", type=Path, default=ROOT / "config" / "brand.json")
+    p.add_argument("--count", type=int, default=3, choices=[2, 3])
+    p.add_argument("--size", choices=["square", "portrait"], default="square")
+    p.add_argument("--font", default=None, help="path to brand TTF font")
+
+    a = sub.add_parser("approve", help="approve one variant and log it to history")
+    a.add_argument("manifest", type=Path)
+    a.add_argument("index", type=int)
+
+    args = parser.parse_args(argv)
+    if args.cmd == "propose":
+        path = propose(args.config, args.count, args.size, font_path=args.font)
+        print(f"Wrote {path}")
+        return 0
+    entry = approve(args.manifest, args.index)
+    print(f"Approved: {entry['headline']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

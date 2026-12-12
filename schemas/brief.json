@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OSRAds brief",
+  "description": "Context passed to Ollama. Built by code before generation; the model must not compute dates, seasons, or weather.",
+  "type": "object",
+  "required": ["company", "product", "audience", "cta", "link", "approved_offer_facts", "context", "pain_point"],
+  "properties": {
+    "company": {
+      "type": "object",
+      "required": ["name", "logo_path"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "logo_path": { "type": "string" }
+      }
+    },
+    "product": { "type": "string", "minLength": 1 },
+    "audience": { "type": "string", "minLength": 1 },
+    "pain_point": {
+      "type": "object",
+      "required": ["id", "text"],
+      "properties": {
+        "id": { "type": "string" },
+        "text": { "type": "string" }
+      }
+    },
+    "cta": { "type": "string", "minLength": 1, "maxLength": 30 },
+    "link": { "type": "string", "format": "uri" },
+    "approved_offer_facts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "context": {
+      "type": "object",
+      "required": ["date", "timezone", "season", "hemisphere", "location", "holidays_in_window", "weather"],
+      "properties": {
+        "date": { "type": "string", "format": "date" },
+        "timezone": { "type": "string", "const": "America/New_York" },
+        "season": { "type": "string", "enum": ["winter", "spring", "summer", "fall"] },
+        "hemisphere": { "type": "string", "enum": ["northern", "southern"] },
+        "location": {
+          "type": "object",
+          "required": ["country", "state"],
+          "properties": {
+            "country": { "type": "string" },
+            "state": { "type": "string" },
+            "city": { "type": "string" }
+          }
+        },
+        "holidays_in_window": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "date"],
+            "properties": {
+              "name": { "type": "string" },
+              "date": { "type": "string", "format": "date" }
+            }
+          }
+        },
+        "weather": {
+          "description": "Null until a weather source is chosen.",
+          "type": ["object", "null"]
+        }
+      }
+    }
+  }
+}
