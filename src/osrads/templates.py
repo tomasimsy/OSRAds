@@ -111,7 +111,9 @@ def render_light(brief: dict, proposal: dict, colors: dict, out_path: Path, font
     # Roof icon: a stacked-triangle mark in the top-left, with a small amber sun-dot.
     d.polygon([(MARGIN, 210), (MARGIN + 150, 90), (MARGIN + 300, 210)], fill=brand)
     d.polygon([(MARGIN + 40, 210), (MARGIN + 150, 130), (MARGIN + 260, 210)], fill=paper)
-    d.ellipse([MARGIN + 220, 74, MARGIN + 252, 106], fill=amber)
+    cx, cy = MARGIN + 236, 92
+    d.ellipse([cx - 52, cy - 52, cx + 52, cy + 52], fill=(246, 225, 180))  # soft halo
+    d.ellipse([cx - 36, cy - 36, cx + 36, cy + 36], fill=amber, outline=(255, 255, 255), width=5)  # coin
     d.text((MARGIN + 340, 104), brief["company"]["name"], font=_font(font_path, 46), fill=ink)
 
     text_w = W - 2 * MARGIN
