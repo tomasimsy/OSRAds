@@ -1,0 +1,157 @@
+{
+  "fetched_at": "2026-12-12T11:21:18-05:00",
+  "source": "api.weather.gov (NWS)",
+  "location": {
+    "city": "Charlotte",
+    "state": "NC",
+    "zip": "28269",
+    "lat": 35.3102,
+    "lon": -80.734
+  },
+  "station": {
+    "id": "KCLT"
+  },
+  "past_7_days": [
+    {
+      "date": "2026-12-07",
+      "high_f": 73,
+      "low_f": 60,
+      "precip_mm": 0
+    },
+    {
+      "date": "2026-12-08",
+      "high_f": 59,
+      "low_f": 39,
+      "precip_mm": 0
+    },
+    {
+      "date": "2026-12-09",
+      "high_f": 52,
+      "low_f": 37,
+      "precip_mm": 0
+    },
+    {
+      "date": "2026-12-10",
+      "high_f": 52,
+      "low_f": 46,
+      "precip_mm": 6.599999999999999
+    },
+    {
+      "date": "2026-12-11",
+      "high_f": 56,
+      "low_f": 39,
+      "precip_mm": 0
+    },
+    {
+      "date": "2026-12-12",
+      "high_f": 46,
+      "low_f": 30,
+      "precip_mm": 0
+    }
+  ],
+  "current": {
+    "observed_at": "2026-12-12T16:05:00+00:00",
+    "description": "Clear",
+    "temp_f": 46
+  },
+  "forecast_14_periods": [
+    {
+      "start": "2026-12-12T07:00:00-05:00",
+      "name": "Today",
+      "temp_f": 54,
+      "short": "Mostly Sunny",
+      "precip_pct": 0
+    },
+    {
+      "start": "2026-12-12T18:00:00-05:00",
+      "name": "Tonight",
+      "temp_f": 34,
+      "short": "Mostly Cloudy",
+      "precip_pct": 1
+    },
+    {
+      "start": "2026-12-13T06:00:00-05:00",
+      "name": "Sunday",
+      "temp_f": 61,
+      "short": "Mostly Cloudy then Light Rain Likely",
+      "precip_pct": 64
+    },
+    {
+      "start": "2026-12-13T18:00:00-05:00",
+      "name": "Sunday Night",
+      "temp_f": 53,
+      "short": "Rain",
+      "precip_pct": 100
+    },
+    {
+      "start": "2026-12-14T06:00:00-05:00",
+      "name": "Monday",
+      "temp_f": 68,
+      "short": "Rain",
+      "precip_pct": 100
+    },
+    {
+      "start": "2026-12-14T18:00:00-05:00",
+      "name": "Monday Night",
+      "temp_f": 53,
+      "short": "Chance Light Rain",
+      "precip_pct": 54
+    },
+    {
+      "start": "2026-12-15T06:00:00-05:00",
+      "name": "Tuesday",
+      "temp_f": 60,
+      "short": "Slight Chance Light Rain then Mostly Sunny",
+      "precip_pct": 16
+    },
+    {
+      "start": "2026-12-15T18:00:00-05:00",
+      "name": "Tuesday Night",
+      "temp_f": 30,
+      "short": "Mostly Clear",
+      "precip_pct": 5
+    },
+    {
+      "start": "2026-12-16T06:00:00-05:00",
+      "name": "Wednesday",
+      "temp_f": 48,
+      "short": "Sunny",
+      "precip_pct": 0
+    },
+    {
+      "start": "2026-12-16T18:00:00-05:00",
+      "name": "Wednesday Night",
+      "temp_f": 27,
+      "short": "Clear",
+      "precip_pct": 0
+    },
+    {
+      "start": "2026-12-17T06:00:00-05:00",
+      "name": "Thursday",
+      "temp_f": 51,
+      "short": "Sunny",
+      "precip_pct": 1
+    },
+    {
+      "start": "2026-12-17T18:00:00-05:00",
+      "name": "Thursday Night",
+      "temp_f": 31,
+      "short": "Mostly Clear",
+      "precip_pct": 3
+    },
+    {
+      "start": "2026-12-18T06:00:00-05:00",
+      "name": "Friday",
+      "temp_f": 52,
+      "short": "Sunny",
+      "precip_pct": 3
+    },
+    {
+      "start": "2026-12-18T18:00:00-05:00",
+      "name": "Friday Night",
+      "temp_f": 30,
+      "short": "Mostly Clear",
+      "precip_pct": 4
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "fetched_at": "2026-12-12T11:21:18-05:00",
+  "source": "api.weather.gov/alerts/active (NWS)",
+  "point": {
+    "lat": 35.3102,
+    "lon": -80.734
+  },
+  "active_alerts": [],
+  "storm_flag": {
+    "flagged": false
+  }
+}
