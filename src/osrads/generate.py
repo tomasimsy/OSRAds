@@ -11,10 +11,17 @@ from osrads import colors, llm
 from osrads.context import TZ, build_brief, build_candidates, load_weather
 from osrads.history import append_approved, read_history, recent_headlines
 from osrads.render import LayoutError, render_post
+from osrads.templates import TEMPLATES
 from osrads.validate import validate_proposal
 
 ROOT = Path(__file__).resolve().parents[2]
 PLACEHOLDER = "REPLACE"
+
+
+def _render(template: str, brief: dict, proposal: dict, palette: dict, out: Path, size: str, font_path: str | None) -> Path:
+    if template == "standard":
+        return render_post(brief, proposal, palette, out, size, font_path)
+    return TEMPLATES[template](brief, proposal, palette, out, font_path)
 
 
 def load_config(path: Path) -> dict:
@@ -26,7 +33,8 @@ def load_config(path: Path) -> dict:
 
 def propose(config_path: Path, count: int = 3, size: str = "square", llm_call=llm.generate_json,
             cache_dir: Path = ROOT / "cache", history_path: Path = ROOT / "history" / "posts.jsonl",
-            out_root: Path = ROOT / "output", now: datetime | None = None, font_path: str | None = None) -> Path:
+            out_root: Path = ROOT / "output", now: datetime | None = None, font_path: str | None = None,
+            template: str = "dark") -> Path:
     config = load_config(config_path)
     now = now or datetime.now(TZ)
     today = now.date()
@@ -39,7 +47,9 @@ def propose(config_path: Path, count: int = 3, size: str = "square", llm_call=ll
     variants = []
     for i, (pain_point, angle) in enumerate(picks, start=1):
         brief = build_brief(config, pain_point, angle, cache_dir, history_path, now)
+        brief["proof"] = config.get("proof_line", "")
         palette = colors.palette(config["colors"]["brand"], config["colors"]["background"])
+        palette["accent"] = config["colors"].get("accent", palette["accent"])
         variant = {"index": i, "pain_point_id": pain_point["id"], "angle": angle, "brief": brief,
                    "colors": palette, "status": "failed", "errors": []}
 
@@ -53,7 +63,7 @@ def propose(config_path: Path, count: int = 3, size: str = "square", llm_call=ll
             errors = validate_proposal(proposal, brief, past_headlines)
             if not errors:
                 try:
-                    image = render_post(brief, proposal, palette, out_dir / f"variant-{i}.png", size, font_path)
+                    image = _render(template, brief, proposal, palette, out_dir / f"variant-{i}.png", size, font_path)
                 except LayoutError as e:
                     errors = [f"layout: {e}"]
                 else:
@@ -97,6 +107,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--count", type=int, default=3, choices=[2, 3])
     p.add_argument("--size", choices=["square", "portrait"], default="square")
     p.add_argument("--font", default=None, help="path to brand TTF font")
+    p.add_argument("--template", choices=["dark", "standard"], default="dark")
 
     a = sub.add_parser("approve", help="approve one variant and log it to history")
     a.add_argument("manifest", type=Path)
@@ -104,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     if args.cmd == "propose":
-        path = propose(args.config, args.count, args.size, font_path=args.font)
+        path = propose(args.config, args.count, args.size, font_path=args.font, template=args.template)
         print(f"Wrote {path}")
         return 0
     entry = approve(args.manifest, args.index)

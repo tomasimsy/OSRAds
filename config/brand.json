@@ -1,19 +1,24 @@
 {
   "company": {
-    "name": "REPLACE_WITH_COMPANY_NAME",
+    "name": "One Square Roof",
     "logo_path": "brand/logo.png"
   },
-  "product": "REPLACE_WITH_PRODUCT",
-  "audience": "REPLACE_WITH_AUDIENCE",
-  "cta": "Get a Free Quote",
-  "link": "https://example.com/REPLACE",
+  "product": "Roofing: repairs, replacements, and storm damage",
+  "audience": "Homeowners and businesses",
+  "tone": "Friendly but confident. Warm and reassuring, not pushy.",
+  "cta": "Get Your Free Estimate",
+  "link": "https://onesquareroof.com",
   "approved_offer_facts": [
-    "REPLACE_WITH_APPROVED_OFFER_FACT"
+    "Free estimate",
+    "Fifteen years combined experience",
+    "Service area: Charlotte, Greensboro, Raleigh, and nearby towns"
   ],
   "colors": {
     "brand": "#1F4E79",
-    "background": "#FFFFFF"
+    "background": "#FFFFFF",
+    "accent": "#E8A84F"
   },
+  "proof_line": "15 years of roofing experience",
   "location": {
     "country": "US",
     "state": "NC",

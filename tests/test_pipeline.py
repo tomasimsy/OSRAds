@@ -158,7 +158,7 @@ def test_propose_then_approve_end_to_end(tmp_path):
         return fake_llm_factory(brief["pain_point"]["id"], brief["angle"])(prompt)
 
     history = tmp_path / "history" / "posts.jsonl"
-    manifest_path = propose(config_path, count=3, llm_call=llm_call, cache_dir=tmp_path / "cache",
+    manifest_path = propose(config_path, count=3, llm_call=llm_call, cache_dir=tmp_path / "cache", template="standard",
                             history_path=history, out_root=tmp_path / "output", now=NOW)
     manifest = json.loads(manifest_path.read_text())
     proposed = [v for v in manifest["variants"] if v["status"] == "proposed"]
