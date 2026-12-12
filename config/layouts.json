@@ -1,0 +1,22 @@
+{
+  "description": "Layout presets as data. The system chooses among these; the code draws them. Edit values within the limits shown.",
+  "templates": {
+    "bold": {
+      "use_when": "headline is 9 words or fewer",
+      "headline_sizes": [300, 270, 240, 210, 185, 160, 140, 120, 100],
+      "max_headline_lines": 3
+    },
+    "light": {
+      "use_when": "headline is longer than 9 words, or the brand is light",
+      "headline_sizes": [108, 100, 92, 84]
+    },
+    "dark": {
+      "use_when": "fallback for longer headlines on a dark brand",
+      "headline_sizes": [92, 84, 76, 68]
+    }
+  },
+  "limits": {
+    "min_pass_score": 70,
+    "max_retries_per_variant": 2
+  }
+}

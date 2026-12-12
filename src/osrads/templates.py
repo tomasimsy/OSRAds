@@ -1,6 +1,7 @@
 """Named layouts. Each takes the same inputs and writes a PNG, so the generator can choose one."""
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -10,6 +11,7 @@ from osrads.render import LayoutError, _font, _wrap
 
 SIZE = (1080, 1080)
 DISPLAY_FONT = Path(__file__).resolve().parents[2] / "brand" / "fonts" / "BigShoulders-Bold.ttf"
+LAYOUTS = json.loads((Path(__file__).resolve().parents[2] / "config" / "layouts.json").read_text())["templates"]
 MARGIN = 84
 WHITE = (255, 255, 255)
 SOFT = (214, 226, 238)
@@ -57,7 +59,7 @@ def render_dark(brief: dict, proposal: dict, colors: dict, out_path: Path, font_
         return head_lines, sub_lines, end
 
     # Shrink the headline and punchline until everything fits above the button.
-    for head_size, sub_size in [(92, 56), (84, 52), (76, 48), (68, 44)]:
+    for head_size, sub_size in [(h, 56 if h > 84 else 48) for h in LAYOUTS["dark"]["headline_sizes"]]:
         head_lines, sub_lines, end = layout(head_size, sub_size)
         if end <= btn_top - 30:
             break
@@ -129,7 +131,7 @@ def render_light(brief: dict, proposal: dict, colors: dict, out_path: Path, font
         end = 280 + len(head_lines) * (head_size + 10) + 24 + len(sub_lines) * (sub_size + 8) + 30 + len(bullets) * (card_h + 18)
         return head_lines, sub_lines, end, card_h
 
-    for head_size, sub_size in [(108, 48), (100, 46), (92, 44), (84, 40)]:
+    for head_size, sub_size in [(h, 46 if h > 96 else 40) for h in LAYOUTS["light"]["headline_sizes"]]:
         head_lines, sub_lines, end, card_h = layout(head_size, sub_size)
         if end <= cta_bar_top - 30:
             break
@@ -205,8 +207,8 @@ def render_bold(brief: dict, proposal: dict, colors: dict, out_path: Path, font_
         end = 250 + len(head_lines) * round(size * 0.92) + 36 + len(sub_lines) * 52 + 24 + len(proposal["pain_points"]) * 48
         return head_lines, end
 
-    sizes = (300, 270, 240, 210, 185, 160, 140, 120, 100) if display else (190, 165, 145, 125, 110, 96, 88, 80, 72)
-    for head_size in sizes:
+    sizes = LAYOUTS["bold"]["headline_sizes"]
+    for head_size in LAYOUTS["bold"]["headline_sizes"] if display else sizes:
         head_lines, end = stack_end(head_size)
         if len(head_lines) <= 3 and end <= pill_top - 30:
             break

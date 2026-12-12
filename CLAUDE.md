@@ -29,7 +29,7 @@ OSRAds generates Facebook ad images (Instagram-style posts) fully offline. Ollam
 ## Commands
 - Tests: `python3 -m pytest -q tests`
 - Weather refresh (network, run daily): `NWS_CONTACT=OSRAds bash src/weather/fetch.sh`
-- Propose 2 or 3 variants: `PYTHONPATH=src python3 -m osrads.generate propose --count 3`
+- Propose 2 or 3 variants: `PYTHONPATH=src python3 -m osrads.generate propose --count 3` (`--template auto` by default; `--review` adds a local vision model's notes)
 - Approve one variant (logs it to history): `PYTHONPATH=src python3 -m osrads.generate approve output/<date>/manifest.json 1`
 - `propose` refuses to run until `config/brand.json` has no REPLACE_ placeholders.
 
@@ -43,7 +43,14 @@ OSRAds generates Facebook ad images (Instagram-style posts) fully offline. Ollam
 - Copy comes only from approved offer facts in the brief.
 - Rules that must never be broken live in `.claude/rules/`.
 
+## Layout choice and grading
+- `config/layouts.json` holds the layout presets and headline sizes as data.
+- `choose_templates` picks the order by rule: headlines of 9 words or fewer try `bold` first, longer ones try `light` first.
+- `src/osrads/grade.py` scores each render 0 to 100 with code (required info, headline focus, contrast, whitespace). A score of 70 or more passes.
+- `src/osrads/vision.py` is an optional review by a local vision model (`llava`). It only adds notes; if the model isn't running, it's skipped.
+- Each variant records its template, score, and any review in `manifest.json`. Variants below 70 are marked `needs_review`.
+
 ## Status
-- Built: weather fetch and alerts cache, context step, holiday and season logic, pain point rotation, Ollama client, validation, color rules, Pillow renderer, propose/approve CLI, 12 passing tests.
-- Not yet done: real brand inputs (`config/brand.json` placeholders, `brand/logo.png`, optional `brand/font.ttf`), a live Ollama run, and the daily schedule's contact header.
-- Tested with a mock model. Run a real Ollama check once the brand config is filled in.
+- Built: weather fetch and alerts cache, context step, holiday and season logic, pain point rotation, Ollama client, validation, color rules, three templates (`dark`, `light`, `bold`), template choice, grading, optional vision review, propose/approve CLI, 18 passing tests.
+- Not yet done: a real Ollama run, a real vision model run, your logo at `brand/logo.png`, and the daily schedule's contact header.
+- Tested with a mock model. Run a real Ollama check once the logo is in place.

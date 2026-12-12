@@ -9,10 +9,12 @@ from pathlib import Path
 
 from osrads import colors, llm
 from osrads.context import TZ, build_brief, build_candidates, load_weather
+from osrads.grade import PASS_SCORE, grade
 from osrads.history import append_approved, read_history, recent_headlines
 from osrads.render import LayoutError, render_post
 from osrads.templates import TEMPLATES
 from osrads.validate import validate_proposal
+from osrads.vision import review_image
 
 ROOT = Path(__file__).resolve().parents[2]
 PLACEHOLDER = "REPLACE"
@@ -22,6 +24,12 @@ def _render(template: str, brief: dict, proposal: dict, palette: dict, out: Path
     if template == "standard":
         return render_post(brief, proposal, palette, out, size, font_path)
     return TEMPLATES[template](brief, proposal, palette, out, font_path)
+
+
+def choose_templates(proposal: dict) -> list[str]:
+    """Rule-based order: short punchy headlines get the bold layout first, longer ones get light first."""
+    words = len(proposal["headline"].split())
+    return ["bold", "light", "dark"] if words <= 9 else ["light", "dark", "bold"]
 
 
 def load_config(path: Path) -> dict:
@@ -34,7 +42,7 @@ def load_config(path: Path) -> dict:
 def propose(config_path: Path, count: int = 3, size: str = "square", llm_call=llm.generate_json,
             cache_dir: Path = ROOT / "cache", history_path: Path = ROOT / "history" / "posts.jsonl",
             out_root: Path = ROOT / "output", now: datetime | None = None, font_path: str | None = None,
-            template: str = "dark") -> Path:
+            template: str = "auto", review: bool = False, review_call=review_image) -> Path:
     config = load_config(config_path)
     now = now or datetime.now(TZ)
     today = now.date()
@@ -44,6 +52,7 @@ def propose(config_path: Path, count: int = 3, size: str = "square", llm_call=ll
     picks = build_candidates(config, history_path, today, count, weather)
 
     out_dir = out_root / today.isoformat()
+    out_dir.mkdir(parents=True, exist_ok=True)
     variants = []
     for i, (pain_point, angle) in enumerate(picks, start=1):
         brief = build_brief(config, pain_point, angle, cache_dir, history_path, now)
@@ -51,30 +60,56 @@ def propose(config_path: Path, count: int = 3, size: str = "square", llm_call=ll
         palette = colors.palette(config["colors"]["brand"], config["colors"]["background"])
         palette["accent"] = config["colors"].get("accent", palette["accent"])
         variant = {"index": i, "pain_point_id": pain_point["id"], "angle": angle, "brief": brief,
-                   "colors": palette, "status": "failed", "errors": []}
+                   "colors": palette, "status": "failed", "errors": [], "renders": []}
 
         prompt = llm.build_prompt(brief)
+        proposal = None
         for attempt in range(2):  # one retry, with the errors fed back
             try:
-                proposal = llm_call(prompt)
+                candidate = llm_call(prompt)
             except Exception as e:  # Ollama down or returned bad JSON
                 variant["errors"].append(f"ollama: {e}")
                 break
-            errors = validate_proposal(proposal, brief, past_headlines)
+            errors = validate_proposal(candidate, brief, past_headlines)
             if not errors:
-                try:
-                    image = _render(template, brief, proposal, palette, out_dir / f"variant-{i}.png", size, font_path)
-                except LayoutError as e:
-                    errors = [f"layout: {e}"]
-                else:
-                    variant.update(status="proposed", proposal=proposal, image=str(image))
-                    break
+                proposal = candidate
+                break
             variant["errors"] = errors
             prompt = llm.build_prompt(brief) + "\nFix these problems in your previous answer: " + "; ".join(errors)
+        if proposal is None:
+            variants.append(variant)
+            continue
+
+        # Try layouts in order, grade each render with code, keep the best one.
+        order = choose_templates(proposal) if template == "auto" else [template]
+        best = None
+        for name in order:
+            out = out_dir / f"variant-{i}-{name}.png"
+            try:
+                _render(name, brief, proposal, palette, out, size, font_path)
+            except LayoutError as e:
+                variant["renders"].append({"template": name, "error": str(e)})
+                continue
+            result = grade(out, brief, proposal, palette)
+            variant["renders"].append({"template": name, "image": str(out), **result})
+            if best is None or result["score"] > best["score"]:
+                best = {"template": name, "image": str(out), **result}
+            if result["passes"] and template == "auto":
+                break  # first layout that passes is good enough
+
+        if best is None:
+            variant["errors"].append("no layout could render this copy")
+            variants.append(variant)
+            continue
+
+        variant.update(status="proposed" if best["passes"] else "needs_review", proposal=proposal,
+                       image=best["image"], template=best["template"], score=best["score"])
+        if review:
+            variant["review"] = review_call(Path(best["image"]))  # None if no vision model is running
         variants.append(variant)
 
-    manifest = {"date": today.isoformat(), "config": str(config_path), "history_entries": len(history), "variants": variants}
-    out_dir.mkdir(parents=True, exist_ok=True)
+    manifest = {"date": today.isoformat(), "config": str(config_path), "history_entries": len(history),
+                "pass_score": PASS_SCORE, "variants": variants}
     manifest_path = out_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2))
     return manifest_path
@@ -83,7 +118,7 @@ def propose(config_path: Path, count: int = 3, size: str = "square", llm_call=ll
 def approve(manifest_path: Path, index: int, history_path: Path = ROOT / "history" / "posts.jsonl") -> dict:
     manifest = json.loads(manifest_path.read_text())
     variant = next((v for v in manifest["variants"] if v["index"] == index), None)
-    if variant is None or variant["status"] != "proposed":
+    if variant is None or variant["status"] not in ("proposed", "needs_review"):
         raise SystemExit(f"variant {index} is not a proposed post")
     entry = {
         "date": manifest["date"],
@@ -107,7 +142,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--count", type=int, default=3, choices=[2, 3])
     p.add_argument("--size", choices=["square", "portrait"], default="square")
     p.add_argument("--font", default=None, help="path to brand TTF font")
-    p.add_argument("--template", choices=["dark", "light", "bold", "standard"], default="dark")
+    p.add_argument("--template", choices=["auto", "dark", "light", "bold", "standard"], default="auto")
+    p.add_argument("--review", action="store_true", help="also ask a local vision model to review each post")
 
     a = sub.add_parser("approve", help="approve one variant and log it to history")
     a.add_argument("manifest", type=Path)
@@ -115,7 +151,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     if args.cmd == "propose":
-        path = propose(args.config, args.count, args.size, font_path=args.font, template=args.template)
+        path = propose(args.config, args.count, args.size, font_path=args.font, template=args.template, review=args.review)
         print(f"Wrote {path}")
         return 0
     entry = approve(args.manifest, args.index)
