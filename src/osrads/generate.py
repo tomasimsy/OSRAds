@@ -107,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--count", type=int, default=3, choices=[2, 3])
     p.add_argument("--size", choices=["square", "portrait"], default="square")
     p.add_argument("--font", default=None, help="path to brand TTF font")
-    p.add_argument("--template", choices=["dark", "standard"], default="dark")
+    p.add_argument("--template", choices=["dark", "light", "standard"], default="dark")
 
     a = sub.add_parser("approve", help="approve one variant and log it to history")
     a.add_argument("manifest", type=Path)

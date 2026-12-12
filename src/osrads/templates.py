@@ -96,3 +96,68 @@ def render_dark(brief: dict, proposal: dict, colors: dict, out_path: Path, font_
 
 
 TEMPLATES = {"dark": render_dark}
+
+
+def render_light(brief: dict, proposal: dict, colors: dict, out_path: Path, font_path: str | None = None) -> Path:
+    """Warm off-white page, bold brand-color roof icon, pain points as cards, full-width CTA bar."""
+    W, H = SIZE
+    brand = hex_to_rgb(colors["brand"])
+    amber = hex_to_rgb(colors["accent"])
+    paper = (247, 244, 239)
+    ink = _shade(brand, 0.35)
+    img = Image.new("RGB", (W, H), paper)
+    d = ImageDraw.Draw(img)
+
+    # Roof icon: a stacked-triangle mark in the top-left, with a small amber sun-dot.
+    d.polygon([(MARGIN, 210), (MARGIN + 150, 90), (MARGIN + 300, 210)], fill=brand)
+    d.polygon([(MARGIN + 40, 210), (MARGIN + 150, 130), (MARGIN + 260, 210)], fill=paper)
+    d.ellipse([MARGIN + 220, 74, MARGIN + 252, 106], fill=amber)
+    d.text((MARGIN + 340, 104), brief["company"]["name"], font=_font(font_path, 46), fill=ink)
+
+    text_w = W - 2 * MARGIN
+    bullets = proposal["pain_points"]
+    cta_bar_top = H - 210
+
+    def layout(head_size: int, sub_size: int):
+        hf, sf = _font(font_path, head_size), _font(font_path, sub_size)
+        head_lines = _wrap(d, proposal["headline"], hf, text_w)
+        sub_lines = _wrap(d, proposal["punchline"], sf, text_w)
+        card_h = 92
+        end = 280 + len(head_lines) * (head_size + 10) + 24 + len(sub_lines) * (sub_size + 8) + 30 + len(bullets) * (card_h + 18)
+        return head_lines, sub_lines, end, card_h
+
+    for head_size, sub_size in [(92, 50), (84, 46), (76, 42), (68, 38)]:
+        head_lines, sub_lines, end, card_h = layout(head_size, sub_size)
+        if end <= cta_bar_top - 30:
+            break
+    else:
+        raise LayoutError(f"text overflows even at smallest size: content ends at {end}, CTA bar starts at {cta_bar_top}")
+
+    y = 280
+    for line in head_lines:
+        d.text((MARGIN, y), line, font=_font(font_path, head_size), fill=ink)
+        y += head_size + 10
+    y += 24
+    for line in sub_lines:
+        d.text((MARGIN, y), line, font=_font(font_path, sub_size), fill=brand)
+        y += sub_size + 8
+    y += 30
+
+    card_font = _font(font_path, 34)
+    for point in bullets:
+        d.rounded_rectangle([MARGIN, y, W - MARGIN, y + card_h], radius=20, fill=(255, 255, 255), outline=(225, 219, 210), width=2)
+        d.ellipse([MARGIN + 26, y + card_h // 2 - 16, MARGIN + 58, y + card_h // 2 + 16], fill=amber)
+        d.text((MARGIN + 90, y + card_h // 2), point, font=card_font, fill=ink, anchor="lm")
+        y += card_h + 18
+
+    # Full-width CTA bar with the link underneath.
+    d.rectangle([0, cta_bar_top, W, H], fill=brand)
+    d.text((W // 2, cta_bar_top + 60), proposal["cta_text"], font=_font(font_path, 52), fill=(255, 255, 255), anchor="mm")
+    d.text((W // 2, cta_bar_top + 128), brief["link"].replace("https://", "").rstrip("/"), font=_font(font_path, 32), fill=SOFT, anchor="mm")
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_path, "PNG")
+    return out_path
+
+
+TEMPLATES["light"] = render_light
