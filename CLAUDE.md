@@ -31,6 +31,7 @@ OSRAds generates Facebook ad images (Instagram-style posts) fully offline. Ollam
 - Weather refresh (network, run daily): `NWS_CONTACT=OSRAds bash src/weather/fetch.sh`
 - Propose 2 or 3 variants: `PYTHONPATH=src python3 -m osrads.generate propose --count 3` (`--template auto` by default; `--review` adds a local vision model's notes)
 - Approve one variant (logs it to history): `PYTHONPATH=src python3 -m osrads.generate approve output/<date>/manifest.json 1`
+- Propose 9:16 animated reels instead of stills: `PYTHONPATH=src python3 -m osrads.generate propose --count 3 --format reel` (needs `ffmpeg`; grades the final still frame)
 - `propose` refuses to run until `config/brand.json` has no REPLACE_ placeholders.
 
 ## Tech stack

@@ -12,6 +12,7 @@ from osrads.context import TZ, build_brief, build_candidates, load_weather
 from osrads.grade import PASS_SCORE, grade
 from osrads.history import append_approved, read_history, recent_headlines
 from osrads.render import LayoutError, render_post
+from osrads.reel import render_reel
 from osrads.templates import TEMPLATES
 from osrads.validate import validate_proposal
 from osrads.vision import review_image
@@ -42,7 +43,8 @@ def load_config(path: Path) -> dict:
 def propose(config_path: Path, count: int = 3, size: str = "square", llm_call=llm.generate_json,
             cache_dir: Path = ROOT / "cache", history_path: Path = ROOT / "history" / "posts.jsonl",
             out_root: Path = ROOT / "output", now: datetime | None = None, font_path: str | None = None,
-            template: str = "auto", review: bool = False, review_call=review_image) -> Path:
+            template: str = "auto", review: bool = False, review_call=review_image,
+            fmt: str = "image") -> Path:
     config = load_config(config_path)
     now = now or datetime.now(TZ)
     today = now.date()
@@ -77,6 +79,26 @@ def propose(config_path: Path, count: int = 3, size: str = "square", llm_call=ll
             variant["errors"] = errors
             prompt = llm.build_prompt(brief) + "\nFix these problems in your previous answer: " + "; ".join(errors)
         if proposal is None:
+            variants.append(variant)
+            continue
+
+        if fmt == "reel":
+            # Video: render the animation, grade its final still frame, keep the MP4 as the variant's file.
+            video = out_dir / f"variant-{i}-reel.mp4"
+            still = out_dir / f"variant-{i}-reel-still.png"
+            try:
+                render_reel(brief, proposal, palette, video, font_path, still_path=still)
+            except (LayoutError, ValueError) as e:
+                variant["renders"].append({"template": "reel", "error": str(e)})
+                variant["errors"].append(f"reel: {e}")
+                variants.append(variant)
+                continue
+            result = grade(still, brief, proposal, palette)
+            variant["renders"].append({"template": "reel", "image": str(video), "still": str(still), **result})
+            variant.update(status="proposed" if result["passes"] else "needs_review", proposal=proposal,
+                           image=str(video), still=str(still), template="reel", score=result["score"])
+            if review:
+                variant["review"] = review_call(still)
             variants.append(variant)
             continue
 
@@ -144,6 +166,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--font", default=None, help="path to brand TTF font")
     p.add_argument("--template", choices=["auto", "dark", "light", "bold", "standard"], default="auto")
     p.add_argument("--review", action="store_true", help="also ask a local vision model to review each post")
+    p.add_argument("--format", choices=["image", "reel"], default="image", help="still image or 9:16 animated video")
 
     a = sub.add_parser("approve", help="approve one variant and log it to history")
     a.add_argument("manifest", type=Path)
@@ -151,7 +174,8 @@ def main(argv: list[str] | None = None) -> int:
 
     args = parser.parse_args(argv)
     if args.cmd == "propose":
-        path = propose(args.config, args.count, args.size, font_path=args.font, template=args.template, review=args.review)
+        path = propose(args.config, args.count, args.size, font_path=args.font, template=args.template,
+                       review=args.review, fmt=args.format)
         print(f"Wrote {path}")
         return 0
     entry = approve(args.manifest, args.index)
