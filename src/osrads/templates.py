@@ -3,12 +3,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 from osrads.colors import hex_to_rgb
 from osrads.render import LayoutError, _font, _wrap
 
 SIZE = (1080, 1080)
+DISPLAY_FONT = Path(__file__).resolve().parents[2] / "brand" / "fonts" / "BigShoulders-Bold.ttf"
 MARGIN = 84
 WHITE = (255, 255, 255)
 SOFT = (214, 226, 238)
@@ -193,12 +194,19 @@ def render_bold(brief: dict, proposal: dict, colors: dict, out_path: Path, font_
     sub_font, bullet_font = _font(font_path, 40), _font(font_path, 32)
     sub_lines = _wrap(d, proposal["punchline"], sub_font, text_w)
 
+    display = DISPLAY_FONT if DISPLAY_FONT.exists() else None
+    headline_text = proposal["headline"].upper() if display else proposal["headline"]
+
+    def head_font(size: int):
+        return ImageFont.truetype(str(display), size) if display else _font(font_path, size)
+
     def stack_end(size: int) -> tuple[list[str], int]:
-        head_lines = _wrap(d, proposal["headline"], _font(font_path, size), text_w)
-        end = 250 + len(head_lines) * (size + 6) + 36 + len(sub_lines) * 52 + 24 + len(proposal["pain_points"]) * 48
+        head_lines = _wrap(d, headline_text, head_font(size), text_w)
+        end = 250 + len(head_lines) * round(size * 0.92) + 36 + len(sub_lines) * 52 + 24 + len(proposal["pain_points"]) * 48
         return head_lines, end
 
-    for head_size in (190, 165, 145, 125, 110, 96, 88, 80, 72):
+    sizes = (300, 270, 240, 210, 185, 160, 140, 120, 100) if display else (190, 165, 145, 125, 110, 96, 88, 80, 72)
+    for head_size in sizes:
         head_lines, end = stack_end(head_size)
         if len(head_lines) <= 3 and end <= pill_top - 30:
             break
@@ -207,8 +215,8 @@ def render_bold(brief: dict, proposal: dict, colors: dict, out_path: Path, font_
     y = 250
     for i, line in enumerate(head_lines):
         last = i == len(head_lines) - 1
-        d.text((MARGIN, y), line, font=_font(font_path, head_size), fill=gold if last else (255, 255, 255))
-        y += head_size + 6
+        d.text((MARGIN, y), line, font=head_font(head_size), fill=gold if last else (255, 255, 255))
+        y += round(head_size * 0.92)
 
     # Punchline and pain points, smaller and lighter.
     y += 36
