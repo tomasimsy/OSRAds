@@ -128,7 +128,7 @@ def render_light(brief: dict, proposal: dict, colors: dict, out_path: Path, font
         end = 280 + len(head_lines) * (head_size + 10) + 24 + len(sub_lines) * (sub_size + 8) + 30 + len(bullets) * (card_h + 18)
         return head_lines, sub_lines, end, card_h
 
-    for head_size, sub_size in [(92, 50), (84, 46), (76, 42), (68, 38)]:
+    for head_size, sub_size in [(108, 48), (100, 46), (92, 44), (84, 40)]:
         head_lines, sub_lines, end, card_h = layout(head_size, sub_size)
         if end <= cta_bar_top - 30:
             break
@@ -139,7 +139,8 @@ def render_light(brief: dict, proposal: dict, colors: dict, out_path: Path, font
     for line in head_lines:
         d.text((MARGIN, y), line, font=_font(font_path, head_size), fill=ink)
         y += head_size + 10
-    y += 24
+    d.rectangle([MARGIN, y + 6, MARGIN + 140, y + 16], fill=amber)  # amber underline under the headline
+    y += 40
     for line in sub_lines:
         d.text((MARGIN, y), line, font=_font(font_path, sub_size), fill=brand)
         y += sub_size + 8
