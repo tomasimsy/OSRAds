@@ -164,3 +164,75 @@ def render_light(brief: dict, proposal: dict, colors: dict, out_path: Path, font
 
 
 TEMPLATES["light"] = render_light
+
+
+def render_bold(brief: dict, proposal: dict, colors: dict, out_path: Path, font_path: str | None = None) -> Path:
+    """Oversized headline dominates; dark brand background; all other info kept but quieter."""
+    W, H = SIZE
+    top = hex_to_rgb(colors["brand"])
+    bottom = _shade(top, 0.22)
+    gold = hex_to_rgb(colors["accent"])
+    img = Image.new("RGB", (W, H), bottom)
+    d = ImageDraw.Draw(img)
+    for y in range(H):
+        t = y / (H - 1)
+        d.line([(0, y), (W, y)], fill=tuple(round(top[i] * (1 - t) + bottom[i] * t) for i in range(3)))
+    text_w = W - 2 * MARGIN
+
+    # Logo spot top-left (uses the logo file if present), company name beside it.
+    logo_path = Path(brief["company"]["logo_path"])
+    if logo_path.exists():
+        logo = Image.open(logo_path).convert("RGBA")
+        logo.thumbnail((180, 110))
+        img.paste(logo, (MARGIN, 70), logo)
+    d.text((MARGIN + (200 if logo_path.exists() else 0), 100), brief["company"]["name"].upper(),
+           font=_font(font_path, 38), fill=(255, 255, 255))
+
+    # Headline: largest size where the whole stack (headline, punchline, pain points) fits above the CTA.
+    pill_top = H - 250
+    sub_font, bullet_font = _font(font_path, 40), _font(font_path, 32)
+    sub_lines = _wrap(d, proposal["punchline"], sub_font, text_w)
+
+    def stack_end(size: int) -> tuple[list[str], int]:
+        head_lines = _wrap(d, proposal["headline"], _font(font_path, size), text_w)
+        end = 250 + len(head_lines) * (size + 6) + 36 + len(sub_lines) * 52 + 24 + len(proposal["pain_points"]) * 48
+        return head_lines, end
+
+    for head_size in (190, 165, 145, 125, 110, 96, 88, 80, 72):
+        head_lines, end = stack_end(head_size)
+        if len(head_lines) <= 3 and end <= pill_top - 30:
+            break
+    else:
+        raise LayoutError(f"headline stack does not fit: content ends at {end}, CTA starts at {pill_top}")
+    y = 250
+    for i, line in enumerate(head_lines):
+        last = i == len(head_lines) - 1
+        d.text((MARGIN, y), line, font=_font(font_path, head_size), fill=gold if last else (255, 255, 255))
+        y += head_size + 6
+
+    # Punchline and pain points, smaller and lighter.
+    y += 36
+    for line in sub_lines:
+        d.text((MARGIN, y), line, font=sub_font, fill=(225, 234, 243))
+        y += 52
+    y += 24
+    for point in proposal["pain_points"]:
+        d.ellipse([MARGIN, y + 13, MARGIN + 14, y + 27], fill=gold)
+        d.text((MARGIN + 36, y), point, font=bullet_font, fill=(225, 234, 243))
+        y += 48
+
+    # CTA pill and footer; fail if the content runs into them.
+    pill_w, pill_h = 560, 96
+    d.rounded_rectangle([MARGIN, pill_top, MARGIN + pill_w, pill_top + pill_h], radius=48, fill=gold)
+    d.text((MARGIN + pill_w // 2, pill_top + pill_h // 2), proposal["cta_text"],
+           font=_font(font_path, 40), fill=_shade(top, 0.25), anchor="mm")
+    d.text((MARGIN, H - 110), brief["link"].replace("https://", "").rstrip("/"), font=_font(font_path, 32), fill=(255, 255, 255))
+    if brief.get("proof"):
+        d.text((W - MARGIN, H - 110), brief["proof"], font=_font(font_path, 28), fill=(225, 234, 243), anchor="ra")
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_path, "PNG")
+    return out_path
+
+
+TEMPLATES["bold"] = render_bold
