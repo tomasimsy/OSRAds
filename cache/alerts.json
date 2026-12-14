@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-13T06:23:52-05:00",
+  "fetched_at": "2026-12-14T06:23:42-05:00",
   "source": "api.weather.gov/alerts/active (NWS)",
   "point": {
     "lat": 35.3102,
@@ -7,7 +7,6 @@
   },
   "active_alerts": [],
   "storm_flag": {
-    "flagged": true,
-    "reason": "forecast: Thursday Slight Chance Light Snow"
+    "flagged": false
   }
 }
