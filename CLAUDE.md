@@ -15,10 +15,12 @@ OSRAds generates Facebook ad images (Instagram-style posts) fully offline. Ollam
 
 ## Posting
 - Once per day, at any time the computer is on and online. If offline, skip and retry on the next run.
-- Publishes one passing variant to the configured Facebook Page via the Meta Graph API. No per-post approval.
+- Each day publishes one still image (from `manifest.json`) and one reel (from `manifest-reel.json`) to the configured Facebook Page via the Meta Graph API. No per-post approval.
 - Only copy that passes schema validation, the content rules in `.claude/rules/ads-policy.md`, and the layout checks may be posted.
 - Page ID and access token come from environment variables, never from the repo. Name them `OSRADS_FB_PAGE_ID` and `OSRADS_FB_TOKEN`.
-- Command: `PYTHONPATH=src python3 -m osrads.post` (to be built; see Status).
+- Command: `PYTHONPATH=src python3 -m osrads.post` (add `--dry-run` to check and print without posting). Optional: `OSRADS_FB_API_VERSION`.
+- Reels: `PYTHONPATH=src python3 -m osrads.generate propose --count 3 --format reel` writes `output/<date>/manifest-reel.json`.
+- State: `cache/last_post.json` records each kind's post per day, so a rerun the same day does not repost.
 - Manual fallback: `approve` still logs a chosen variant to history.
 
 ## Location and weather
@@ -39,6 +41,7 @@ OSRAds generates Facebook ad images (Instagram-style posts) fully offline. Ollam
 - Weather refresh (network, run daily): `NWS_CONTACT=OSRAds bash src/weather/fetch.sh`
 - Propose 2 or 3 variants: `PYTHONPATH=src python3 -m osrads.generate propose --count 3` (`--template auto` by default; `--review` adds a local vision model's notes)
 - Approve one variant (logs it to history): `PYTHONPATH=src python3 -m osrads.generate approve output/<date>/manifest.json 1`
+- Propose 9:16 animated reels instead of stills: `PYTHONPATH=src python3 -m osrads.generate propose --count 3 --format reel` (needs `ffmpeg`; grades the final still frame)
 - `propose` refuses to run until `config/brand.json` has no REPLACE_ placeholders.
 
 ## Tech stack
@@ -59,6 +62,7 @@ OSRAds generates Facebook ad images (Instagram-style posts) fully offline. Ollam
 - Each variant records its template, score, and any review in `manifest.json`. Variants below 70 are marked `needs_review`.
 
 ## Status
-- Built: weather fetch and alerts cache, context step, holiday and season logic, pain point rotation, Ollama client, validation, color rules, three templates (`dark`, `light`, `bold`), template choice, grading, optional vision review, propose/approve CLI, 18 passing tests.
+- Built: weather fetch and alerts cache, context step, holiday and season logic, pain point rotation, Ollama client, validation, color rules, three templates (`dark`, `light`, `bold`), template choice, grading, optional vision review, propose/approve CLI, 9:16 reel renderer (ffmpeg), daily posting (`osrads.post`) with mocked tests.
+- Posting is tested with a mocked Graph API only. It has not posted to Facebook yet. Reels use the `/videos` endpoint, which may post as a regular video rather than a Reel; check this against Meta's current Reels API before relying on it.
 - Not yet done: a real Ollama run, a real vision model run, your logo at `brand/logo.png`, and the daily schedule's contact header.
 - Tested with a mock model. Run a real Ollama check once the logo is in place.
