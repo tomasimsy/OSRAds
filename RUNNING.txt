@@ -4,6 +4,17 @@ OSRAds: how to run the tests, and how to post
 Folder: /Applications/XAMPP/xamppfiles/htdocs/OSRAds (the repo, branch OSRAds)
 Run every command from inside that folder.
 
+FIRST, EVERY TIME YOU OPEN A NEW TERMINAL WINDOW:
+
+    cd /Applications/XAMPP/xamppfiles/htdocs/OSRAds
+    source .venv/bin/activate
+
+You should see (.venv) at the start of the line. If you don't, the
+commands below will fail with "No module named ...". Run the two lines
+above first.
+
+(The only exception is ~/post-reel.sh, which activates the venv itself.)
+
 
 PART 1: RUN THE TESTS
 ---------------------
