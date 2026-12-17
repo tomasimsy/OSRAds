@@ -180,3 +180,14 @@ def test_photo_error_message_does_not_include_token(tmp_path, monkeypatch):
     with pytest.raises(PostError) as e:
         post_photo("PAGE", "SECRET-TOKEN", img, "hi")
     assert "SECRET-TOKEN" not in str(e.value)
+
+
+def test_only_reel_skips_still(tmp_path):
+    write_manifest(tmp_path / "manifest.json", [variant(tmp_path)])
+    reel = variant(tmp_path, 1, image=str(tmp_path / "reel.mp4"), still=str(tmp_path / "still.png"), template="reel",
+                   proposal=proposal(headline="Crews on call this weekend"))
+    write_manifest(tmp_path / "manifest-reel.json", [reel])
+    graph = FakeGraph()
+    results = run(tmp_path, graph, only="reel")
+    assert "image" not in results
+    assert [c[0] for c in graph.calls] == ["video"]

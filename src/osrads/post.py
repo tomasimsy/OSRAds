@@ -104,9 +104,12 @@ def _load_manifest(path: Path) -> dict | None:
 
 def publish_daily(image_manifest: Path, reel_manifest: Path, *, today: date, page_id: str | None, token: str | None,
                   dry_run: bool = False, state_path: Path = STATE_PATH, history_path: Path = HISTORY_PATH,
-                  api_version: str = DEFAULT_API_VERSION, post_photo_fn=post_photo, post_video_fn=post_video) -> dict:
+                  api_version: str = DEFAULT_API_VERSION, post_photo_fn=post_photo, post_video_fn=post_video,
+                  only: str = "both") -> dict:
     results: dict[str, dict] = {}
     for kind, manifest_path in (("image", image_manifest), ("reel", reel_manifest)):
+        if only != "both" and kind != only:
+            continue
         results[kind] = _publish_one(kind, manifest_path, today=today, page_id=page_id, token=token,
                                      dry_run=dry_run, state_path=state_path, history_path=history_path,
                                      api_version=api_version, post_photo_fn=post_photo_fn, post_video_fn=post_video_fn)
@@ -169,11 +172,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--image-manifest", type=Path, default=default_dir / "manifest.json")
     parser.add_argument("--reel-manifest", type=Path, default=default_dir / "manifest-reel.json")
     parser.add_argument("--dry-run", action="store_true", help="check and print what would be posted; send nothing")
+    parser.add_argument("--only", choices=["both", "image", "reel"], default="both", help="post only this kind")
     args = parser.parse_args(argv)
 
     results = publish_daily(args.image_manifest, args.reel_manifest, today=today,
                             page_id=os.environ.get("OSRADS_FB_PAGE_ID"), token=os.environ.get("OSRADS_FB_TOKEN"),
-                            dry_run=args.dry_run, api_version=os.environ.get("OSRADS_FB_API_VERSION", DEFAULT_API_VERSION))
+                            dry_run=args.dry_run, api_version=os.environ.get("OSRADS_FB_API_VERSION", DEFAULT_API_VERSION),
+                            only=args.only)
     for kind, result in results.items():
         print(f"{kind}: {json.dumps(result)}")
     return 1 if any(r["status"] == "failed" for r in results.values()) else 0

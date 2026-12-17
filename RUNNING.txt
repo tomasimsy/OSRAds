@@ -57,6 +57,10 @@ Do Part 2 first.
 
        PYTHONPATH=src python3 -m osrads.post
 
+   To post only the reel:
+
+       PYTHONPATH=src python3 -m osrads.post --only reel
+
 3. The result prints for each kind:
    - "posted"   : it went to the Page.
    - "skipped"  : already posted today, offline, or nothing passed.
