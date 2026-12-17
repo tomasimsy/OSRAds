@@ -1,0 +1,88 @@
+OSRAds: how to run the tests, and how to post
+=============================================
+
+Folder: /home/claude/osrads (the repo, branch OSRAds)
+Run every command from inside that folder.
+
+
+PART 1: RUN THE TESTS
+---------------------
+
+1. Open a terminal in the repo folder.
+2. Run:
+
+       python3 -m pytest -q tests
+
+3. Expected result: "30 passed". The tests use a fake Facebook connection,
+   so they never post anything.
+
+
+PART 2: CHECK A POST WITHOUT POSTING (DRY RUN)
+----------------------------------------------
+
+Needs Ollama running locally and brand/logo.png in place.
+
+1. Make the still-image variants:
+
+       PYTHONPATH=src python3 -m osrads.generate propose --count 3
+
+2. Make the reel variants:
+
+       PYTHONPATH=src python3 -m osrads.generate propose --count 3 --format reel
+
+3. Check what would be posted. Nothing is sent:
+
+       PYTHONPATH=src python3 -m osrads.post --dry-run
+
+4. Look at the printed caption and the image or video path.
+   Open the files in output/<today's date>/ and check them.
+
+
+PART 3: POST TO FACEBOOK
+------------------------
+
+Do Part 2 first.
+
+1. Set your Facebook Page ID and Page access token for this terminal.
+   Use your own values. Do not save the token in any file in the repo.
+
+       export OSRADS_FB_PAGE_ID="your-page-id"
+       export OSRADS_FB_TOKEN="your-page-access-token"
+
+   Optional, if Meta has moved to a newer Graph API version:
+
+       export OSRADS_FB_API_VERSION="v21.0"
+
+2. Post one still and one reel:
+
+       PYTHONPATH=src python3 -m osrads.post
+
+3. The result prints for each kind:
+   - "posted"   : it went to the Page.
+   - "skipped"  : already posted today, offline, or nothing passed.
+                  Safe to run again later.
+   - "blocked"  : the copy broke a content rule. Nothing was posted.
+   - "failed"   : Facebook refused it. The message shows why.
+
+4. A post is recorded in cache/last_post.json, so running the command
+   again the same day will not post twice.
+
+
+PART 4: RUN IT EVERY DAY
+------------------------
+
+This has to run on your computer, not in the cloud session.
+
+Example cron line (runs at 10:00 every day; edit the paths and set the
+variables first, because cron does not read your terminal settings):
+
+    0 10 * * * cd /home/claude/osrads && OSRADS_FB_PAGE_ID=your-page-id OSRADS_FB_TOKEN=your-token PYTHONPATH=src /usr/bin/python3 -m osrads.post >> /home/claude/osrads/cache/post.log 2>&1
+
+Notes:
+- cron does not run if the computer is asleep or off at 10:00, and it
+  does not catch up later. Pick a time when the computer is on.
+- Keep the token out of shared files. A cron line still stores it in
+  your crontab, so protect that file.
+- The daily job only posts what propose made. Run the two propose
+  commands from Part 2 each day before the post, or set up a second
+  cron line for them earlier in the morning.
