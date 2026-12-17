@@ -191,3 +191,54 @@ def test_only_reel_skips_still(tmp_path):
     results = run(tmp_path, graph, only="reel")
     assert "image" not in results
     assert [c[0] for c in graph.calls] == ["video"]
+
+
+def test_posts_to_page_and_profile_with_separate_state(tmp_path):
+    write_manifest(tmp_path / "manifest.json", [variant(tmp_path)])
+    graph = FakeGraph()
+    results = run(tmp_path, graph, user_token="USER")
+    assert results["image"]["id"] == "photo-123"
+    assert results["image-profile"]["id"] == "photo-123"
+    assert [c[1] for c in graph.calls] == ["PAGE", "me"]
+    state = json.loads((tmp_path / "last_post.json").read_text())
+    assert state == {"date": TODAY.isoformat(), "image": "photo-123", "image-profile": "photo-123"}
+    # One history entry per kind, even when two targets received it.
+    assert len((tmp_path / "posts.jsonl").read_text().splitlines()) == 1
+    manifest = json.loads((tmp_path / "manifest.json").read_text())
+    assert manifest["variants"][0]["status"] == "posted"
+
+
+def test_profile_only_target_skips_page(tmp_path):
+    write_manifest(tmp_path / "manifest.json", [variant(tmp_path)])
+    graph = FakeGraph()
+    results = run(tmp_path, graph, page_id=None, token=None, user_token="USER", only_target="profile")
+    assert "image" not in results
+    assert results["image-profile"]["status"] == "posted"
+    assert [c[1] for c in graph.calls] == ["me"]
+
+
+def test_profile_repost_same_day_is_skipped_while_page_retries(tmp_path):
+    write_manifest(tmp_path / "manifest.json", [variant(tmp_path)])
+    (tmp_path / "last_post.json").write_text(json.dumps({"date": TODAY.isoformat(), "image-profile": "old"}))
+    graph = FakeGraph()
+    results = run(tmp_path, graph, user_token="USER")
+    assert results["image-profile"]["status"] == "skipped"
+    assert results["image"]["status"] == "posted"
+    assert [c[1] for c in graph.calls] == ["PAGE"]
+
+
+def test_profile_offline_does_not_block_page(tmp_path):
+    write_manifest(tmp_path / "manifest.json", [variant(tmp_path)])
+    graph = FakeGraph()
+    calls = []
+
+    def photo(page_id, token, image, message, version):
+        calls.append(page_id)
+        if page_id == "me":
+            raise requests.ConnectionError("no network")
+        return "photo-page"
+
+    results = run(tmp_path, graph, user_token="USER", post_photo_fn=photo)
+    assert results["image"]["status"] == "posted"
+    assert results["image-profile"]["status"] == "skipped"
+    assert calls == ["PAGE", "me"]

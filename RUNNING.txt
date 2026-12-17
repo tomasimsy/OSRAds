@@ -60,6 +60,13 @@ Do Part 2 first.
        export OSRADS_FB_PAGE_ID="your-page-id"
        export OSRADS_FB_TOKEN="your-page-access-token"
 
+   To also post to your personal profile, set your user access token:
+
+       export OSRADS_FB_USER_TOKEN="your-user-access-token"
+
+   Each post goes to every target that has its variable set. To post to
+   only one, add --target page or --target profile to the command in step 2.
+
    Optional, if Meta has moved to a newer Graph API version:
 
        export OSRADS_FB_API_VERSION="v21.0"
@@ -91,7 +98,7 @@ This has to run on your computer, not in the cloud session.
 Example cron line (runs at 10:00 every day; edit the paths and set the
 variables first, because cron does not read your terminal settings):
 
-    0 10 * * * cd /Applications/XAMPP/xamppfiles/htdocs/OSRAds && OSRADS_FB_PAGE_ID=your-page-id OSRADS_FB_TOKEN=your-token PYTHONPATH=src /FULL/PATH/TO/python3 -m osrads.post >> /Applications/XAMPP/xamppfiles/htdocs/OSRAds/cache/post.log 2>&1
+    0 10 * * * cd /Applications/XAMPP/xamppfiles/htdocs/OSRAds && OSRADS_FB_PAGE_ID=your-page-id OSRADS_FB_TOKEN=your-token OSRADS_FB_USER_TOKEN=your-user-token PYTHONPATH=src /FULL/PATH/TO/python3 -m osrads.post >> /Applications/XAMPP/xamppfiles/htdocs/OSRAds/cache/post.log 2>&1
 
 To get the full path to python3, run this in Terminal and copy the result
 in place of /FULL/PATH/TO/python3:

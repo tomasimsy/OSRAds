@@ -15,9 +15,10 @@ OSRAds generates Facebook ad images (Instagram-style posts) fully offline. Ollam
 
 ## Posting
 - Once per day, at any time the computer is on and online. If offline, skip and retry on the next run.
-- Each day publishes one still image (from `manifest.json`) and one reel (from `manifest-reel.json`) to the configured Facebook Page via the Meta Graph API. No per-post approval.
+- Each day publishes one still image (from `manifest.json`) and one reel (from `manifest-reel.json`) to the configured Facebook Page and/or personal profile via the Meta Graph API. No per-post approval.
 - Only copy that passes schema validation, the content rules in `.claude/rules/ads-policy.md`, and the layout checks may be posted.
 - Page ID and access token come from environment variables, never from the repo. Name them `OSRADS_FB_PAGE_ID` and `OSRADS_FB_TOKEN`.
+- Personal profile: set `OSRADS_FB_USER_TOKEN` (user access token, posts to `me`). Each kind posts to every target that has credentials; `--target page|profile|all` narrows it. Profile and Page keep separate state (`image` / `image-profile`).
 - Command: `PYTHONPATH=src python3 -m osrads.post` (add `--dry-run` to check and print without posting). Optional: `OSRADS_FB_API_VERSION`.
 - Reels: `PYTHONPATH=src python3 -m osrads.generate propose --count 3 --format reel` writes `output/<date>/manifest-reel.json`.
 - State: `cache/last_post.json` records each kind's post per day, so a rerun the same day does not repost.
