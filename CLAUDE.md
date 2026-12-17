@@ -1,7 +1,7 @@
 # OSRAds
 
 ## Purpose
-OSRAds generates Facebook ad images (Instagram-style posts) fully offline. Ollama writes the ad copy as JSON. A template renders the picture. A person approves each post before it is used.
+OSRAds generates Facebook ad images (Instagram-style posts) fully offline. Ollama writes the ad copy as JSON. A template renders the picture. Posts are published to the configured Facebook Page automatically, once per day, when the computer is on and online (see Posting). No per-post human approval is required.
 
 ## Pipeline
 0. Context step (plain code, no model): load brand and location config, compute date context (America/New_York, season, Northern Hemisphere, US and NC holidays within a window), load weather from the chosen source, pick a pain point and angle not used recently (from the post history log), then write `brief.json` matching `schemas/brief.json`. Ollama never computes dates, seasons, or weather.
@@ -11,7 +11,15 @@ OSRAds generates Facebook ad images (Instagram-style posts) fully offline. Ollam
 4. Derive colors from the brand color using contrast rules (text needs at least 4.5:1).
 5. Render the design from a template to PNG.
 6. Run layout checks (text fits, logo present, safe margins) and a similarity check against the post history log.
-7. Save 2 to 3 variants for human review, and log each approved post to the history log.
+7. Save 2 to 3 variants, pick one (the first variant that passes the layout checks and scores 70 or more), publish it per Posting, and log it to the history log.
+
+## Posting
+- Once per day, at any time the computer is on and online. If offline, skip and retry on the next run.
+- Publishes one passing variant to the configured Facebook Page via the Meta Graph API. No per-post approval.
+- Only copy that passes schema validation, the content rules in `.claude/rules/ads-policy.md`, and the layout checks may be posted.
+- Page ID and access token come from environment variables, never from the repo. Name them `OSRADS_FB_PAGE_ID` and `OSRADS_FB_TOKEN`.
+- Command: `PYTHONPATH=src python3 -m osrads.post` (to be built; see Status).
+- Manual fallback: `approve` still logs a chosen variant to history.
 
 ## Location and weather
 - Business location: United States, North Carolina. Northern Hemisphere seasons.
