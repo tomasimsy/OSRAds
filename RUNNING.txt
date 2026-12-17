@@ -1,7 +1,7 @@
 OSRAds: how to run the tests, and how to post
 =============================================
 
-Folder: /home/claude/osrads (the repo, branch OSRAds)
+Folder: /Applications/XAMPP/xamppfiles/htdocs/OSRAds (the repo, branch OSRAds)
 Run every command from inside that folder.
 
 
@@ -76,7 +76,12 @@ This has to run on your computer, not in the cloud session.
 Example cron line (runs at 10:00 every day; edit the paths and set the
 variables first, because cron does not read your terminal settings):
 
-    0 10 * * * cd /home/claude/osrads && OSRADS_FB_PAGE_ID=your-page-id OSRADS_FB_TOKEN=your-token PYTHONPATH=src /usr/bin/python3 -m osrads.post >> /home/claude/osrads/cache/post.log 2>&1
+    0 10 * * * cd /Applications/XAMPP/xamppfiles/htdocs/OSRAds && OSRADS_FB_PAGE_ID=your-page-id OSRADS_FB_TOKEN=your-token PYTHONPATH=src /FULL/PATH/TO/python3 -m osrads.post >> /Applications/XAMPP/xamppfiles/htdocs/OSRAds/cache/post.log 2>&1
+
+To get the full path to python3, run this in Terminal and copy the result
+in place of /FULL/PATH/TO/python3:
+
+    which python3
 
 Notes:
 - cron does not run if the computer is asleep or off at 10:00, and it
