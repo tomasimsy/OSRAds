@@ -1,23 +1,12 @@
 {
-  "fetched_at": "2026-12-19T06:23:57-05:00",
+  "fetched_at": "2026-12-20T06:23:55-05:00",
   "source": "api.weather.gov/alerts/active (NWS)",
   "point": {
     "lat": 35.3102,
     "lon": -80.734
   },
-  "active_alerts": [
-    {
-      "event": "Special Weather Statement",
-      "severity": "Moderate",
-      "urgency": "Expected",
-      "headline": "Special Weather Statement issued December 19 at 4:48AM EST by NWS Greenville-Spartanburg SC",
-      "onset": "2026-12-19T04:48:00-05:00",
-      "ends": null,
-      "areaDesc": "Alexander; Iredell; Davie; Catawba; Rowan; Cleveland; Lincoln; Gaston; Mecklenburg; Cabarrus; Union; Caldwell Mountains; Greater Caldwell; Burke Mountains; Greater Burke; McDowell Mountains; Eastern McDowell; Rutherford Mountains; Greater Rutherford; Polk Mountains; Eastern Polk; Cherokee; York; Laurens; Union; Chester; Greenville Mountains; Central Greenville; Southern Greenville; Northern Spartanburg; Southern Spartanburg"
-    }
-  ],
+  "active_alerts": [],
   "storm_flag": {
-    "flagged": true,
-    "reason": "active NWS alert"
+    "flagged": false
   }
 }

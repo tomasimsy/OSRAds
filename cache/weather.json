@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-19T06:23:57-05:00",
+  "fetched_at": "2026-12-20T06:23:55-05:00",
   "source": "api.weather.gov (NWS)",
   "location": {
     "city": "Charlotte",
@@ -13,16 +13,10 @@
   },
   "past_7_days": [
     {
-      "date": "2026-12-14",
-      "high_f": 67,
-      "low_f": 66,
-      "precip_mm": 0
-    },
-    {
       "date": "2026-12-15",
-      "high_f": 67,
+      "high_f": 65,
       "low_f": 46,
-      "precip_mm": 1.3
+      "precip_mm": 0
     },
     {
       "date": "2026-12-16",
@@ -44,48 +38,33 @@
     },
     {
       "date": "2026-12-19",
-      "high_f": 45,
-      "low_f": 37,
+      "high_f": 46,
+      "low_f": 33,
+      "precip_mm": 1.2
+    },
+    {
+      "date": "2026-12-20",
+      "high_f": 37,
+      "low_f": 26,
       "precip_mm": 0
     }
   ],
   "current": {
-    "observed_at": "2026-12-19T10:52:00+00:00",
-    "description": "Cloudy",
-    "temp_f": 37
+    "observed_at": "2026-12-20T11:05:00+00:00",
+    "description": "Clear",
+    "temp_f": 28
   },
   "forecast_14_periods": [
     {
-      "start": "2026-12-19T01:00:00-05:00",
-      "name": "Overnight",
-      "temp_f": 33,
-      "short": "Mostly Cloudy",
-      "precip_pct": 3
-    },
-    {
-      "start": "2026-12-19T06:00:00-05:00",
-      "name": "Saturday",
-      "temp_f": 47,
-      "short": "Light Snow Likely then Partly Sunny",
-      "precip_pct": 57
-    },
-    {
-      "start": "2026-12-19T18:00:00-05:00",
-      "name": "Saturday Night",
-      "temp_f": 26,
-      "short": "Clear",
-      "precip_pct": 0
-    },
-    {
       "start": "2026-12-20T06:00:00-05:00",
-      "name": "Sunday",
-      "temp_f": 53,
+      "name": "Today",
+      "temp_f": 51,
       "short": "Sunny",
       "precip_pct": 0
     },
     {
       "start": "2026-12-20T18:00:00-05:00",
-      "name": "Sunday Night",
+      "name": "Tonight",
       "temp_f": 32,
       "short": "Clear",
       "precip_pct": 0
@@ -100,8 +79,8 @@
     {
       "start": "2026-12-21T18:00:00-05:00",
       "name": "Monday Night",
-      "temp_f": 34,
-      "short": "Mostly Clear",
+      "temp_f": 33,
+      "short": "Clear",
       "precip_pct": 0
     },
     {
@@ -109,49 +88,70 @@
       "name": "Tuesday",
       "temp_f": 61,
       "short": "Sunny",
-      "precip_pct": 5
+      "precip_pct": 2
     },
     {
       "start": "2026-12-22T18:00:00-05:00",
       "name": "Tuesday Night",
-      "temp_f": 50,
-      "short": "Chance Light Rain",
-      "precip_pct": 52
+      "temp_f": 48,
+      "short": "Light Rain Likely",
+      "precip_pct": 66
     },
     {
       "start": "2026-12-23T06:00:00-05:00",
       "name": "Wednesday",
-      "temp_f": 68,
-      "short": "Rain",
-      "precip_pct": 94
+      "temp_f": 66,
+      "short": "Light Rain",
+      "precip_pct": 98
     },
     {
       "start": "2026-12-23T18:00:00-05:00",
       "name": "Wednesday Night",
-      "temp_f": 63,
+      "temp_f": 60,
       "short": "Rain",
-      "precip_pct": 98
+      "precip_pct": 96
     },
     {
       "start": "2026-12-24T06:00:00-05:00",
       "name": "Thursday",
-      "temp_f": 67,
-      "short": "Rain",
-      "precip_pct": 98
+      "temp_f": 64,
+      "short": "Light Rain",
+      "precip_pct": 90
     },
     {
       "start": "2026-12-24T18:00:00-05:00",
       "name": "Thursday Night",
-      "temp_f": 41,
-      "short": "Light Rain",
-      "precip_pct": 78
+      "temp_f": 30,
+      "short": "Mostly Cloudy",
+      "precip_pct": 11
     },
     {
       "start": "2026-12-25T06:00:00-05:00",
       "name": "Christmas Day",
-      "temp_f": 50,
-      "short": "Chance Light Rain",
-      "precip_pct": 47
+      "temp_f": 47,
+      "short": "Sunny",
+      "precip_pct": 4
+    },
+    {
+      "start": "2026-12-25T18:00:00-05:00",
+      "name": "Friday Night",
+      "temp_f": 29,
+      "short": "Clear",
+      "precip_pct": 1
+    },
+    {
+      "start": "2026-12-26T06:00:00-05:00",
+      "name": "Saturday",
+      "temp_f": 54,
+      "short": "Sunny",
+      "precip_pct": 0
+    },
+    {
+      "start": "2026-12-26T18:00:00-05:00",
+      "name": "Saturday Night",
+      "temp_f": 32,
+      "short": "Partly Cloudy",
+      "precip_pct": 6
     }
   ]
 }
