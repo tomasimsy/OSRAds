@@ -29,9 +29,9 @@ OSRAds generates Facebook ad images (Instagram-style posts) fully offline. Ollam
 ## Commands
 - Tests: `python3 -m pytest -q tests`
 - Weather refresh (network, run daily): `NWS_CONTACT=OSRAds bash src/weather/fetch.sh`
-- Propose 2 or 3 variants: `PYTHONPATH=src python3 -m osrads.generate propose --count 3` (`--template auto` by default; `--review` adds a local vision model's notes)
+- Set up fonts (setup only, needs npm): `bash scripts/fetch_fonts.sh`
+- Propose 2 or 3 variants: `PYTHONPATH=src python3 -m osrads.generate propose --count 3 --format portrait` (`--format square` for 1:1, `--format reel` for 9:16 MP4; default template is `library`; `--review` adds a local vision model's notes)
 - Approve one variant (logs it to history): `PYTHONPATH=src python3 -m osrads.generate approve output/<date>/manifest.json 1`
-- Propose 9:16 animated reels instead of stills: `PYTHONPATH=src python3 -m osrads.generate propose --count 3 --format reel` (needs `ffmpeg`; grades the final still frame)
 - `propose` refuses to run until `config/brand.json` has no REPLACE_ placeholders.
 
 ## Tech stack
@@ -44,7 +44,14 @@ OSRAds generates Facebook ad images (Instagram-style posts) fully offline. Ollam
 - Copy comes only from approved offer facts in the brief.
 - Rules that must never be broken live in `.claude/rules/`.
 
-## Layout choice and grading
+## Style library (default)
+- `src/osrads/styles.py`: 100 styles. Style i uses the same layout, animation, font and colors as post i of the Roofing studio sample. The sample's text is not used; copy comes only from approved facts.
+- Each style is a mix of 10 layouts, 10 one-shot animations, 20 fonts (bundled in `brand/fonts/`), and a hue-based palette. Text colors are nudged until they pass 4.5:1.
+- `pick_style` picks the least recently used style, so a style comes back only after the other 99 have been used. Approved posts record their style index in `history/posts.jsonl`.
+- `src/osrads/design.py` draws a post in its style. Stills at 1:1 and 4:5; reels at 9:16 with 30 fps and one-shot motion, encoded with ffmpeg. Each reel is graded from its resting frame.
+- Square posts drop the tag, and then a pain point, when the copy doesn't fit. Every style fits every size with the sample copy (tests cover this).
+
+## Layout choice and grading (legacy templates, `--template auto`)
 - `config/layouts.json` holds the layout presets and headline sizes as data.
 - `choose_templates` picks the order by rule: headlines of 9 words or fewer try `bold` first, longer ones try `light` first.
 - `src/osrads/grade.py` scores each render 0 to 100 with code (required info, headline focus, contrast, whitespace). A score of 70 or more passes.
@@ -52,6 +59,7 @@ OSRAds generates Facebook ad images (Instagram-style posts) fully offline. Ollam
 - Each variant records its template, score, and any review in `manifest.json`. Variants below 70 are marked `needs_review`.
 
 ## Status
-- Built: weather fetch and alerts cache, context step, holiday and season logic, pain point rotation, Ollama client, validation, color rules, three templates (`dark`, `light`, `bold`), template choice, grading, optional vision review, propose/approve CLI, 18 passing tests.
+- Built: weather fetch and alerts cache, context step, holiday and season logic, pain point rotation, Ollama client, validation, color rules, 100-style library with cooldown, stills (1:1, 4:5) and 9:16 reels, legacy templates (`dark`, `light`, `bold`), grading, optional vision review, propose/approve CLI, 29 passing tests.
 - Not yet done: a real Ollama run, a real vision model run, your logo at `brand/logo.png`, and the daily schedule's contact header.
 - Tested with a mock model. Run a real Ollama check once the logo is in place.
+- Network use: only `scripts/fetch_fonts.sh` (setup, npm registry, Google Fonts under open licenses). The app itself runs offline.
