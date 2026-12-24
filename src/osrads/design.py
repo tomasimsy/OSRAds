@@ -144,12 +144,16 @@ def prepare(brief: dict, proposal: dict, style: dict, size_name: str) -> dict:
     band_h = 84 if lay == "ticker" else 0
     company_y = band_h + 20 if lay == "ticker" else int(H * 0.065)
     top_gap = 96 if lay == "ticker" else 110
-    reserve = 250 if size_name == "square" else max(300, int(H * 0.16))
+    if size_name == "square":
+        company_y = min(company_y, 46) if lay != "ticker" else company_y
+        top_gap = 96 if lay != "ticker" else 96
+    reserve = 226 if size_name == "square" else max(300, int(H * 0.16))
     cta_top = H - reserve
-    footer_y = H - 70 if size_name == "square" else H - 92
+    footer_y = H - 64 if size_name == "square" else H - 92
     text_w = W - 2 * MARGIN - (60 if lay in ("inner-box", "card") else 0)
 
-    # Choose the largest headline that fits above the CTA. Fall back to compact spacing, then no tag.
+    # Largest headline that fits above the CTA. Order: 3 pain points with tag, 3 without, 2 with, 2 without;
+    # the compact spacing is tried last. Pain points carry the message, so they are kept before the tag.
     chosen = None
     for compact in (False, True):
       pain_step, pain_size, sub_factor = (70, 34, 0.26) if compact else (84, 40, 0.30)

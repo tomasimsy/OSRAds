@@ -49,7 +49,7 @@ OSRAds generates Facebook ad images (Instagram-style posts) fully offline. Ollam
 - Each style is a mix of 10 layouts, 10 one-shot animations, 20 fonts (bundled in `brand/fonts/`), and a hue-based palette. Text colors are nudged until they pass 4.5:1.
 - `pick_style` picks the least recently used style, so a style comes back only after the other 99 have been used. Approved posts record their style index in `history/posts.jsonl`.
 - `src/osrads/design.py` draws a post in its style. Stills at 1:1 and 4:5; reels at 9:16 with 30 fps and one-shot motion, encoded with ffmpeg. Each reel is graded from its resting frame.
-- Square posts drop the tag, and then a pain point, when the copy doesn't fit. Every style fits every size with the sample copy (tests cover this).
+- When copy doesn't fit a square post, the tag is dropped first and then a pain point (pain points carry the message). Every style fits every size with the sample copy (tests cover this).
 
 ## Layout choice and grading (legacy templates, `--template auto`)
 - `config/layouts.json` holds the layout presets and headline sizes as data.
