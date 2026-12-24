@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-23T06:23:52-05:00",
+  "fetched_at": "2026-12-24T06:23:59-05:00",
   "source": "api.weather.gov/alerts/active (NWS)",
   "point": {
     "lat": 35.3102,
@@ -7,6 +7,7 @@
   },
   "active_alerts": [],
   "storm_flag": {
-    "flagged": false
+    "flagged": true,
+    "reason": "forecast: Sunday Slight Chance Light Snow then Light Rain Likely"
   }
 }
