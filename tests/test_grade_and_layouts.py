@@ -69,7 +69,7 @@ def test_propose_auto_picks_passing_layout_and_records_scores(tmp_path):
     config_path = tmp_path / "brand.json"
     config_path.write_text(json.dumps(config))
     proposal = sample(config)
-    manifest_path = propose(config_path, count=2, llm_call=lambda p: proposal, cache_dir=tmp_path / "c",
+    manifest_path = propose(config_path, count=2, llm_call=lambda p: proposal, cache_dir=tmp_path / "c", template="auto",
                             history_path=tmp_path / "h.jsonl", out_root=tmp_path / "out", now=NOW)
     manifest = json.loads(manifest_path.read_text())
     assert manifest["pass_score"] == PASS_SCORE
@@ -86,7 +86,7 @@ def test_review_is_recorded_when_requested(tmp_path):
     config_path = tmp_path / "brand.json"
     config_path.write_text(json.dumps(config))
     proposal = sample(config)
-    manifest_path = propose(config_path, count=2, llm_call=lambda p: proposal, cache_dir=tmp_path / "c",
+    manifest_path = propose(config_path, count=2, llm_call=lambda p: proposal, cache_dir=tmp_path / "c", template="auto",
                             history_path=tmp_path / "h.jsonl", out_root=tmp_path / "out", now=NOW,
                             review=True, review_call=lambda path: {"ok": True, "notes": "clear headline"})
     manifest = json.loads(manifest_path.read_text())
