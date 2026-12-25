@@ -1,13 +1,23 @@
 {
-  "fetched_at": "2026-12-24T06:23:59-05:00",
+  "fetched_at": "2026-12-25T06:24:00-05:00",
   "source": "api.weather.gov/alerts/active (NWS)",
   "point": {
     "lat": 35.3102,
     "lon": -80.734
   },
-  "active_alerts": [],
+  "active_alerts": [
+    {
+      "event": "Special Weather Statement",
+      "severity": "Moderate",
+      "urgency": "Expected",
+      "headline": "Special Weather Statement issued December 25 at 4:06AM EST by NWS Greenville-Spartanburg SC",
+      "onset": "2026-12-25T04:06:00-05:00",
+      "ends": null,
+      "areaDesc": "Rabun; Habersham; Stephens; Franklin; Hart; Elbert; Avery; Alexander; Iredell; Davie; Madison; Yancey; Mitchell; Swain; Haywood; Buncombe; Catawba; Rowan; Graham; Northern Jackson; Macon; Southern Jackson; Transylvania; Henderson; Cleveland; Lincoln; Gaston; Mecklenburg; Cabarrus; Union; Caldwell Mountains; Greater Caldwell; Burke Mountains; Greater Burke; McDowell Mountains; Eastern McDowell; Rutherford Mountains; Greater Rutherford; Polk Mountains; Eastern Polk; Cherokee; York; Anderson; Abbeville; Laurens; Union; Chester; Greenwood; Oconee Mountains; Pickens Mountains; Greenville Mountains; Greater Oconee; Greater Pickens; Central Greenville; Southern Greenville; Northern Spartanburg; Southern Spartanburg"
+    }
+  ],
   "storm_flag": {
     "flagged": true,
-    "reason": "forecast: Sunday Slight Chance Light Snow then Light Rain Likely"
+    "reason": "active NWS alert"
   }
 }
