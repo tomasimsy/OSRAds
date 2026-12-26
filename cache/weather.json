@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-25T06:24:00-05:00",
+  "fetched_at": "2026-12-26T06:24:00-05:00",
   "source": "api.weather.gov (NWS)",
   "location": {
     "city": "Charlotte",
@@ -53,24 +53,23 @@
       "high_f": 45,
       "low_f": 32,
       "precip_mm": 1.4000000000000001
+    },
+    {
+      "date": "2026-12-26",
+      "high_f": 37,
+      "low_f": 27,
+      "precip_mm": 0
     }
   ],
   "current": {
-    "observed_at": "2026-12-25T09:52:00+00:00",
+    "observed_at": "2026-12-26T10:52:00+00:00",
     "description": "",
-    "temp_f": 32
+    "temp_f": 27
   },
   "forecast_14_periods": [
     {
-      "start": "2026-12-25T06:00:00-05:00",
-      "name": "Christmas Day",
-      "temp_f": 44,
-      "short": "Sunny",
-      "precip_pct": 0
-    },
-    {
-      "start": "2026-12-25T18:00:00-05:00",
-      "name": "Tonight",
+      "start": "2026-12-26T05:00:00-05:00",
+      "name": "Overnight",
       "temp_f": 24,
       "short": "Clear",
       "precip_pct": 0
@@ -78,8 +77,8 @@
     {
       "start": "2026-12-26T06:00:00-05:00",
       "name": "Saturday",
-      "temp_f": 50,
-      "short": "Mostly Sunny",
+      "temp_f": 51,
+      "short": "Sunny",
       "precip_pct": 0
     },
     {
@@ -87,77 +86,84 @@
       "name": "Saturday Night",
       "temp_f": 31,
       "short": "Mostly Cloudy",
-      "precip_pct": 1
+      "precip_pct": 7
     },
     {
       "start": "2026-12-27T06:00:00-05:00",
       "name": "Sunday",
-      "temp_f": 48,
-      "short": "Light Rain",
-      "precip_pct": 78
+      "temp_f": 46,
+      "short": "Rain",
+      "precip_pct": 91
     },
     {
       "start": "2026-12-27T18:00:00-05:00",
       "name": "Sunday Night",
       "temp_f": 31,
-      "short": "Chance Light Rain then Mostly Clear",
-      "precip_pct": 52
+      "short": "Rain",
+      "precip_pct": 91
     },
     {
       "start": "2026-12-28T06:00:00-05:00",
       "name": "Monday",
       "temp_f": 52,
       "short": "Sunny",
-      "precip_pct": 0
+      "precip_pct": 1
     },
     {
       "start": "2026-12-28T18:00:00-05:00",
       "name": "Monday Night",
       "temp_f": 27,
       "short": "Mostly Clear",
-      "precip_pct": 3
+      "precip_pct": 1
     },
     {
       "start": "2026-12-29T06:00:00-05:00",
       "name": "Tuesday",
       "temp_f": 51,
       "short": "Mostly Sunny",
-      "precip_pct": 5
+      "precip_pct": 3
     },
     {
       "start": "2026-12-29T18:00:00-05:00",
       "name": "Tuesday Night",
-      "temp_f": 26,
+      "temp_f": 28,
       "short": "Mostly Clear",
       "precip_pct": 1
     },
     {
       "start": "2026-12-30T06:00:00-05:00",
       "name": "Wednesday",
-      "temp_f": 51,
+      "temp_f": 52,
       "short": "Sunny",
       "precip_pct": 0
     },
     {
       "start": "2026-12-30T18:00:00-05:00",
       "name": "Wednesday Night",
-      "temp_f": 26,
-      "short": "Partly Cloudy",
+      "temp_f": 29,
+      "short": "Mostly Clear",
       "precip_pct": 0
     },
     {
       "start": "2026-12-31T06:00:00-05:00",
       "name": "Thursday",
-      "temp_f": 50,
+      "temp_f": 52,
       "short": "Mostly Sunny",
-      "precip_pct": 2
+      "precip_pct": 0
     },
     {
       "start": "2026-12-31T18:00:00-05:00",
       "name": "Thursday Night",
-      "temp_f": 27,
-      "short": "Partly Cloudy",
-      "precip_pct": 5
+      "temp_f": 30,
+      "short": "Mostly Clear",
+      "precip_pct": 1
+    },
+    {
+      "start": "2027-01-01T06:00:00-05:00",
+      "name": "New Year's Day",
+      "temp_f": 54,
+      "short": "Sunny",
+      "precip_pct": 2
     }
   ]
 }
