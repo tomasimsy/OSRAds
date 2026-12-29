@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-28T06:23:38-05:00",
+  "fetched_at": "2026-12-29T06:23:46-05:00",
   "source": "api.weather.gov (NWS)",
   "location": {
     "city": "Charlotte",
@@ -12,12 +12,6 @@
     "id": "KCLT"
   },
   "past_7_days": [
-    {
-      "date": "2026-12-21",
-      "high_f": 63,
-      "low_f": 35,
-      "precip_mm": 0
-    },
     {
       "date": "2026-12-22",
       "high_f": 64,
@@ -56,114 +50,120 @@
     },
     {
       "date": "2026-12-28",
-      "high_f": 38,
+      "high_f": 53,
       "low_f": 35,
       "precip_mm": 0.6
+    },
+    {
+      "date": "2026-12-29",
+      "high_f": 45,
+      "low_f": 31,
+      "precip_mm": 0
     }
   ],
   "current": {
-    "observed_at": "2026-12-28T09:52:00+00:00",
-    "description": "Clear",
-    "temp_f": 37
+    "observed_at": "2026-12-29T09:52:00+00:00",
+    "description": "",
+    "temp_f": 32
   },
   "forecast_14_periods": [
     {
-      "start": "2026-12-28T02:00:00-05:00",
-      "name": "Overnight",
-      "temp_f": 35,
-      "short": "Mostly Clear",
-      "precip_pct": 6
-    },
-    {
-      "start": "2026-12-28T06:00:00-05:00",
-      "name": "Monday",
-      "temp_f": 55,
-      "short": "Sunny",
-      "precip_pct": 0
-    },
-    {
-      "start": "2026-12-28T18:00:00-05:00",
-      "name": "Monday Night",
-      "temp_f": 31,
-      "short": "Mostly Clear",
-      "precip_pct": 0
-    },
-    {
       "start": "2026-12-29T06:00:00-05:00",
-      "name": "Tuesday",
-      "temp_f": 51,
-      "short": "Mostly Sunny",
-      "precip_pct": 0
+      "name": "Today",
+      "temp_f": 48,
+      "short": "Mostly Sunny then Chance Light Rain",
+      "precip_pct": 39
     },
     {
       "start": "2026-12-29T18:00:00-05:00",
-      "name": "Tuesday Night",
-      "temp_f": 30,
+      "name": "Tonight",
+      "temp_f": 29,
       "short": "Mostly Clear",
-      "precip_pct": 0
+      "precip_pct": 3
     },
     {
       "start": "2026-12-30T06:00:00-05:00",
       "name": "Wednesday",
-      "temp_f": 53,
+      "temp_f": 50,
       "short": "Sunny",
       "precip_pct": 0
     },
     {
       "start": "2026-12-30T18:00:00-05:00",
       "name": "Wednesday Night",
-      "temp_f": 28,
+      "temp_f": 25,
       "short": "Partly Cloudy",
       "precip_pct": 0
     },
     {
       "start": "2026-12-31T06:00:00-05:00",
       "name": "Thursday",
-      "temp_f": 54,
+      "temp_f": 50,
       "short": "Sunny",
       "precip_pct": 0
     },
     {
       "start": "2026-12-31T18:00:00-05:00",
       "name": "Thursday Night",
-      "temp_f": 30,
+      "temp_f": 26,
       "short": "Mostly Clear",
-      "precip_pct": 2
+      "precip_pct": 0
     },
     {
       "start": "2027-01-01T06:00:00-05:00",
       "name": "New Year's Day",
-      "temp_f": 55,
-      "short": "Mostly Sunny then Slight Chance Light Rain",
-      "precip_pct": 24
+      "temp_f": 52,
+      "short": "Mostly Sunny",
+      "precip_pct": 1
     },
     {
       "start": "2027-01-01T18:00:00-05:00",
       "name": "Friday Night",
       "temp_f": 34,
-      "short": "Slight Chance Light Rain",
-      "precip_pct": 24
+      "short": "Partly Cloudy",
+      "precip_pct": 8
     },
     {
       "start": "2027-01-02T06:00:00-05:00",
       "name": "Saturday",
       "temp_f": 55,
       "short": "Mostly Sunny",
-      "precip_pct": 9
+      "precip_pct": 7
     },
     {
       "start": "2027-01-02T18:00:00-05:00",
       "name": "Saturday Night",
-      "temp_f": 31,
+      "temp_f": 30,
       "short": "Mostly Clear",
-      "precip_pct": 6
+      "precip_pct": 0
     },
     {
       "start": "2027-01-03T06:00:00-05:00",
       "name": "Sunday",
-      "temp_f": 54,
-      "short": "Mostly Sunny",
+      "temp_f": 50,
+      "short": "Sunny",
       "precip_pct": 0
+    },
+    {
+      "start": "2027-01-03T18:00:00-05:00",
+      "name": "Sunday Night",
+      "temp_f": 28,
+      "short": "Partly Cloudy",
+      "precip_pct": 3
+    },
+    {
+      "start": "2027-01-04T06:00:00-05:00",
+      "name": "Monday",
+      "temp_f": 48,
+      "short": "Partly Sunny then Chance Light Rain",
+      "precip_pct": 29
+    },
+    {
+      "start": "2027-01-04T18:00:00-05:00",
+      "name": "Monday Night",
+      "temp_f": 37,
+      "short": "Light Rain Likely",
+      "precip_pct": 56
     }
   ]
 }
