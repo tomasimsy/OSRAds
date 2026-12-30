@@ -1,5 +1,5 @@
 {
-  "fetched_at": "2026-12-29T06:23:46-05:00",
+  "fetched_at": "2026-12-30T06:23:48-05:00",
   "source": "api.weather.gov (NWS)",
   "location": {
     "city": "Charlotte",
@@ -13,16 +13,10 @@
   },
   "past_7_days": [
     {
-      "date": "2026-12-22",
-      "high_f": 64,
-      "low_f": 34,
-      "precip_mm": 0
-    },
-    {
       "date": "2026-12-23",
       "high_f": 66,
-      "low_f": 51,
-      "precip_mm": 116.09999999999995
+      "low_f": 52,
+      "precip_mm": 96.19999999999997
     },
     {
       "date": "2026-12-24",
@@ -56,41 +50,33 @@
     },
     {
       "date": "2026-12-29",
-      "high_f": 45,
+      "high_f": 48,
       "low_f": 31,
+      "precip_mm": 0
+    },
+    {
+      "date": "2026-12-30",
+      "high_f": 41,
+      "low_f": 34,
       "precip_mm": 0
     }
   ],
   "current": {
-    "observed_at": "2026-12-29T09:52:00+00:00",
-    "description": "",
-    "temp_f": 32
+    "observed_at": "2026-12-30T09:52:00+00:00",
+    "description": "Mostly Clear",
+    "temp_f": 34
   },
   "forecast_14_periods": [
     {
-      "start": "2026-12-29T06:00:00-05:00",
-      "name": "Today",
-      "temp_f": 48,
-      "short": "Mostly Sunny then Chance Light Rain",
-      "precip_pct": 39
-    },
-    {
-      "start": "2026-12-29T18:00:00-05:00",
-      "name": "Tonight",
-      "temp_f": 29,
-      "short": "Mostly Clear",
-      "precip_pct": 3
-    },
-    {
       "start": "2026-12-30T06:00:00-05:00",
-      "name": "Wednesday",
+      "name": "Today",
       "temp_f": 50,
-      "short": "Sunny",
+      "short": "Mostly Sunny",
       "precip_pct": 0
     },
     {
       "start": "2026-12-30T18:00:00-05:00",
-      "name": "Wednesday Night",
+      "name": "Tonight",
       "temp_f": 25,
       "short": "Partly Cloudy",
       "precip_pct": 0
@@ -105,65 +91,79 @@
     {
       "start": "2026-12-31T18:00:00-05:00",
       "name": "Thursday Night",
-      "temp_f": 26,
+      "temp_f": 25,
       "short": "Mostly Clear",
       "precip_pct": 0
     },
     {
       "start": "2027-01-01T06:00:00-05:00",
       "name": "New Year's Day",
-      "temp_f": 52,
+      "temp_f": 53,
       "short": "Mostly Sunny",
-      "precip_pct": 1
+      "precip_pct": 0
     },
     {
       "start": "2027-01-01T18:00:00-05:00",
       "name": "Friday Night",
-      "temp_f": 34,
+      "temp_f": 35,
       "short": "Partly Cloudy",
-      "precip_pct": 8
+      "precip_pct": 6
     },
     {
       "start": "2027-01-02T06:00:00-05:00",
       "name": "Saturday",
-      "temp_f": 55,
+      "temp_f": 60,
       "short": "Mostly Sunny",
-      "precip_pct": 7
+      "precip_pct": 4
     },
     {
       "start": "2027-01-02T18:00:00-05:00",
       "name": "Saturday Night",
-      "temp_f": 30,
-      "short": "Mostly Clear",
+      "temp_f": 36,
+      "short": "Partly Cloudy",
       "precip_pct": 0
     },
     {
       "start": "2027-01-03T06:00:00-05:00",
       "name": "Sunday",
-      "temp_f": 50,
-      "short": "Sunny",
+      "temp_f": 54,
+      "short": "Mostly Sunny",
       "precip_pct": 0
     },
     {
       "start": "2027-01-03T18:00:00-05:00",
       "name": "Sunday Night",
-      "temp_f": 28,
+      "temp_f": 33,
       "short": "Partly Cloudy",
-      "precip_pct": 3
+      "precip_pct": 5
     },
     {
       "start": "2027-01-04T06:00:00-05:00",
       "name": "Monday",
-      "temp_f": 48,
-      "short": "Partly Sunny then Chance Light Rain",
-      "precip_pct": 29
+      "temp_f": 51,
+      "short": "Chance Light Rain",
+      "precip_pct": 44
     },
     {
       "start": "2027-01-04T18:00:00-05:00",
       "name": "Monday Night",
       "temp_f": 37,
       "short": "Light Rain Likely",
-      "precip_pct": 56
+      "precip_pct": 63
+    },
+    {
+      "start": "2027-01-05T06:00:00-05:00",
+      "name": "Tuesday",
+      "temp_f": 52,
+      "short": "Light Rain Likely",
+      "precip_pct": 63
+    },
+    {
+      "start": "2027-01-05T18:00:00-05:00",
+      "name": "Tuesday Night",
+      "temp_f": 40,
+      "short": "Chance Light Rain",
+      "precip_pct": 52
     }
   ]
 }
